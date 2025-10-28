@@ -404,6 +404,91 @@ hr {
     border-bottom: 1px dashed #f7f7f7;
 }
 
+/* Dark mode toggle button */
+.dark-mode-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.1);
+    border: 2px solid #9f3c3c;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.dark-mode-toggle:hover {
+    background: rgba(0, 0, 0, 0.2);
+    transform: scale(1.1);
+}
+
+.dark-mode-icon {
+    font-size: 24px;
+    user-select: none;
+}
+
+/* Dark mode styles */
+body.dark-mode {
+    background: #1a1a1a;
+    color: #e0e0e0;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+    color: #ffffff;
+}
+
+body.dark-mode a,
+body.dark-mode .link {
+    color: #ff6b6b;
+}
+
+body.dark-mode a:hover,
+body.dark-mode .link:hover {
+    color: #ff8787;
+}
+
+body.dark-mode .applist-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .speech-bubble {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .speech-bubble:after {
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode paper-tabs,
+body.dark-mode core-toolbar {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+}
+
+body.dark-mode hr {
+    border-top: 1px dashed #4a4a4a;
+    border-bottom: 1px dashed #2a2a2a;
+}
+
+body.dark-mode .dark-mode-toggle {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #ff6b6b;
+}
+
+body.dark-mode .dark-mode-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
 /* Learn page specifics*/
 .learn-page > .learn {
     position: fixed;

@@ -11,6 +11,15 @@ export function Footer({ todos, dispatch }) {
 
     const removeCompleted = useCallback(() => dispatch({ type: REMOVE_COMPLETED_ITEMS }), [dispatch]);
 
+    const lastUpdated = useMemo(() => {
+        if (todos.length === 0) return null;
+        const latest = todos.reduce((latest, todo) => {
+            const todoTime = new Date(todo.updatedAt || todo.createdAt);
+            return !latest || todoTime > latest ? todoTime : latest;
+        }, null);
+        return latest ? latest.toLocaleString() : null;
+    }, [todos]);
+
     // prettier-ignore
     if (todos.length === 0)
         return null;
@@ -38,6 +47,11 @@ export function Footer({ todos, dispatch }) {
             <button className="clear-completed" disabled={activeTodos.length === todos.length} onClick={removeCompleted}>
                 Clear completed
             </button>
+            {lastUpdated && (
+                <div className="last-updated" style={{ fontSize: '11px', color: '#777', marginTop: '5px', textAlign: 'center' }}>
+                    Last updated: {lastUpdated}
+                </div>
+            )}
         </footer>
     );
 }

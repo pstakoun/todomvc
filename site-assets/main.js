@@ -214,4 +214,31 @@
 
 	new AppTabs();
 
+	// Dark mode toggle functionality
+	(function() {
+		var darkModeToggle = document.getElementById('dark-mode-toggle');
+		var darkModeIcon = darkModeToggle.querySelector('.dark-mode-icon');
+
+		// Check for saved dark mode preference
+		var isDarkMode = localStorage.getItem('darkMode') === 'true';
+
+		// Apply saved preference on page load
+		if (isDarkMode) {
+			document.body.classList.add('dark-mode');
+			darkModeIcon.textContent = '☀️';
+		}
+
+		// Toggle dark mode
+		darkModeToggle.addEventListener('click', function() {
+			document.body.classList.toggle('dark-mode');
+			var isNowDarkMode = document.body.classList.contains('dark-mode');
+
+			// Update icon
+			darkModeIcon.textContent = isNowDarkMode ? '☀️' : '🌙';
+
+			// Save preference
+			localStorage.setItem('darkMode', isNowDarkMode);
+		});
+	})();
+
 }());

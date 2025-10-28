@@ -43,19 +43,21 @@ function nanoid(size = 21) {
 }
 
 export const todoReducer = (state, action) => {
+    const timestamp = new Date().toISOString();
+
     switch (action.type) {
         case ADD_ITEM:
-            return state.concat({ id: nanoid(), title: action.payload.title, completed: false });
+            return state.concat({ id: nanoid(), title: action.payload.title, completed: false, createdAt: timestamp, updatedAt: timestamp });
         case UPDATE_ITEM:
-            return state.map((todo) => (todo.id === action.payload.id ? { ...todo, title: action.payload.title } : todo));
+            return state.map((todo) => (todo.id === action.payload.id ? { ...todo, title: action.payload.title, updatedAt: timestamp } : todo));
         case REMOVE_ITEM:
             return state.filter((todo) => todo.id !== action.payload.id);
         case TOGGLE_ITEM:
-            return state.map((todo) => (todo.id === action.payload.id ? { ...todo, completed: !todo.completed } : todo));
+            return state.map((todo) => (todo.id === action.payload.id ? { ...todo, completed: !todo.completed, updatedAt: timestamp } : todo));
         case REMOVE_ALL_ITEMS:
             return [];
         case TOGGLE_ALL:
-            return state.map((todo) => (todo.completed !== action.payload.completed ? { ...todo, completed: action.payload.completed } : todo));
+            return state.map((todo) => (todo.completed !== action.payload.completed ? { ...todo, completed: action.payload.completed, updatedAt: timestamp } : todo));
         case REMOVE_COMPLETED_ITEMS:
             return state.filter((todo) => !todo.completed);
     }

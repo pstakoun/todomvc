@@ -74,6 +74,17 @@ It is meant to be used as a gateway to reviewing how a basic application using a
 Also, please keep in mind that TodoMVC is not the perfect way to compare the size of different frameworks. We intentionally use the unminified versions to make reading the source code easier.
 
 
+## Recent Enhancements
+
+### Dark Mode Toggle
+The TodoMVC landing page now includes a dark mode toggle feature! Click the moon/sun icon in the top-right corner to switch between light and dark themes. Your preference is saved in localStorage and will persist across sessions.
+
+### Timestamp Tracking (React Example)
+The React implementation now tracks when todos are created and updated. The footer displays a "Last updated" timestamp showing when the most recent change was made to any todo item. This feature demonstrates:
+- Timestamp tracking for todo creation and modifications
+- Automatic updates when todos are added, edited, toggled, or bulk-updated
+- Clean integration with the existing reducer pattern
+
 ## Getting Involved
 
 Whilst we enjoy implementing and improving existing Todo apps, we're always interested in speaking to framework authors (and users) wishing to share Todo app implementations in their framework/solution of choice.
